@@ -4,7 +4,7 @@ levels=['Todas','3.º–4.º Prim.','5.º–6.º Prim.','1.º–2.º ESO','3.º�
 files=['index','primaria34','primaria56','eso12','eso34','bachillerato'],
 names=['Todas las tareas','3.º y 4.º de Primaria','5.º y 6.º de Primaria','1.º y 2.º de ESO','3.º y 4.º de ESO','1.º y 2.º de Bachillerato'],
 diff={e:'Fácil',m:'Media',h:'Difícil'},pad=n=>String(n).padStart(2,'0'),ready=n=>n<=4||n===31,
-url=(n,l)=>n===31?'ramyeon.html':pad(n)+'.html?nivel='+l,
+url=(n,l)=>encodeURIComponent(pad(n)+'-'+tasks[n-1][2]+' '+tasks[n-1][1]+'.html')+(n===31?'':'?nivel='+l),
 pic=(k,alt,c='figure')=>'<img class="'+c+'" src="'+art[k]+'" alt="'+alt+'">',
 norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),
 subset=l=>tasks.filter(t=>!l||diff[t[3][l-1]]);
