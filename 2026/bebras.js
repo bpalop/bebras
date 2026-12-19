@@ -61,11 +61,28 @@ function task(n){
   }
  }
  if(n===2)arrange();
- const tunnels=['M69 44 Q84 75 119 78','M127 78 Q155 60 196 85','M232 84 C275 62 277 87 310 96 S363 149 311 141 Q254 129 278 178','M278 178 Q188 159 226 198 L211 218','M65 45 Q58 65 29 85 L30 133','M30 133 Q21 176 50 178 L88 201','M66 44 Q56 68 91 108','M91 108 C155 172 92 143 83 200','M91 108 Q132 142 163 126 T211 136','M211 136 L146 175 L133 208 L89 202','M211 136 Q165 187 159 215','M89 202 Q106 260 153 232'];
  const labels=['Entrada a sala superior izquierda','Entre salas superiores','Superior derecha a inferior derecha','Inferior derecha a reina','Entrada a sala lateral izquierda','Lateral izquierda a inferior izquierda','Entrada a centro izquierda','Centro izquierda a inferior izquierda','Entre salas centrales','Centro derecha a inferior izquierda','Centro derecha a reina','Inferior izquierda a reina'];
- const map=answer=>'<svg class="map" viewBox="0 0 370 261"><image href="'+art.question+'" width="370" height="261"/>'+tunnels.slice(0,answer?4:12).map((d,i)=>'<path d="'+d+'" class="path '+(answer?'on" pointer-events="none"':'" tabindex="0" role="button" aria-pressed="false" aria-label="'+labels[i]+'"')+'/>').join('')+'</svg>';
- function draw(){q('#map').innerHTML=map(false);document.querySelectorAll('#map path').forEach((p,i)=>{p.onclick=()=>{const on=p.classList.toggle('on');if(on)edges.add(i);else edges.delete(i);p.setAttribute('aria-pressed',on);msg('')};p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();p.onclick()}}})}
- if(n===4){draw();q('#route').innerHTML=map(true)}
+ function draw(answer=false){
+  const host=q(answer?'#route':'#map');
+  const xml=new DOMParser().parseFromString(atob(art.question.split(',')[1]),'image/svg+xml');
+  const svg=document.importNode(xml.documentElement,true);
+  svg.removeAttribute('height');svg.removeAttribute('width');svg.classList.add('map');
+  const ids=['17','18','19','20','41','24','16','21','24-6','22','23','55'];
+  ids.forEach((id,i)=>{
+   const p=svg.querySelector('#path'+id);
+   const paint=on=>{p.style.fill=on?'#171c23':'#c68953';p.setAttribute('aria-pressed',String(on))};
+   paint(answer&&i<4);
+   if(answer)return;
+   p.style.cursor='pointer';p.style.pointerEvents='visiblePainted';p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',labels[i]);
+   p.onclick=()=>{if(edges.has(i))edges.delete(i);else edges.add(i);paint(edges.has(i));msg('')};
+   p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)p.onclick()}};
+   p.onfocus=()=>{if(p.matches(':focus-visible'))p.style.stroke='#fff'};
+   p.onblur=()=>p.style.stroke='none'
+  });
+  svg.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));svg.removeAttribute('id');
+  host.replaceChildren(svg);
+ }
+ if(n===4){draw();draw(true);q('#map').insertAdjacentHTML('afterend','<small>Pulsa de nuevo un túnel para desmarcarlo.</small>')}
  q('#check').onclick=()=>{
  const valid=n===2?!order.includes(null):n===4?edges.size>0:selected>=0;
  const correct=n===2?order.join()==='1,0,2':n===4?edges.size===4&&[0,1,2,3].every(i=>edges.has(i)):selected===(n===1?0:3);
