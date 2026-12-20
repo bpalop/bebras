@@ -1,0 +1,13 @@
+(()=>{
+const n=Number(document.currentScript.dataset.numero);
+const catalogo=[["01-2026-CZ-05 Grúa de juguete.html", "e----"], ["02-2026-TR-04 Huellas misteriosas.html", "e----"], ["03-2026-CA-03 Receta secreta.html", "e----"], ["04-2026-MX-03 Túnel seguro.html", "e----"], ["05-2026-BR-02 Juguetes y pilas.html", "me---"], ["06-2026-CH-06 Azulejos.html", "mee--"], ["07-2026-DE-08 El castorizador.html", "me---"], ["08-2026-EC-01 Mensaje de Amelia.html", "me---"], ["09-2026-AT-01 Servicio de taxi.html", "hme--"], ["10-2026-DE-07 Patrulla robótica.html", "-me--"], ["11-2026-HU-01a Recomendaciones de vídeo.html", "hm---"], ["12-2026-SK-04 Desayuno.html", "h----"], ["13-2026-SP-02 Construyendo torres.html", "hme--"], ["14-2026-EC-03 Baby blocks.html", "--e--"], ["15-2026-DE-01 El paseo de Benito.html", "-hme-"], ["16-2026-DE-05 Música de mármol.html", "-hme-"], ["17-2026-DE-09 Descubrimiento de cuadrados.html", "--me-"], ["18-2026-LT-01a El mejor plan de tuberías.html", "-hme-"], ["19-2026-NO-01 Cebra.html", "-hme-"], ["20-2026-CH-08 Construyendo una presa.html", "--hme"], ["21-2026-CZ-02 Duende de fuego.html", "--hme"], ["22-2026-HU-01b Recomendar video.html", "--hme"], ["23-2026-JP-02a Dron granjero.html", "--hme"], ["24-2026-JP-05 Envío secreto.html", "--hme"], ["25-2026-AT-02 Monedas.html", "---hm"], ["26-2026-DE-11 Petri lights.html", "---hm"], ["27-2026-MX-02b La orden de tacos.html", "---hm"], ["28-2026-NL-01 Caballo saltarín.html", "---hm"], ["29-2026-SA-03 Desafío de cuadrados.html", "---hm"], ["30-2026-AU-04 Rodillos motorizados.html", "----h"], ["31-2026-KR-09 The best of K-Ramyeon.html", "----h"], ["32-2026-LT-01b El mejor plan de tuberías.html", "----h"], ["33-2026-PT-01a Pintando el suelo.html", "----h"], ["34-2026-US-03b Jugando al escondite.html", "----h"]];
+const cursos=['index','primaria34','primaria56','eso12','eso34','bachillerato'];
+const nombres=['Todas las tareas','3.º y 4.º de Primaria','5.º y 6.º de Primaria','1.º y 2.º de ESO','3.º y 4.º de ESO','Bachillerato'];
+const pedido=Number(new URLSearchParams(location.search).get('nivel'));
+const nivel=Number.isInteger(pedido)&&pedido>0&&pedido<=5&&catalogo[n-1][1][pedido-1]!=='-'?pedido:0;
+const lista=catalogo.filter(([,d])=>!nivel||d[nivel-1]!=='-');
+const pos=lista.indexOf(catalogo[n-1]);
+const enlace=(i,t)=>lista[i]?'<a href="'+encodeURIComponent(lista[i][0])+'?nivel='+nivel+'">'+t+'</a>':'';
+const nav=document.querySelector('main nav')||document.querySelector('nav');
+nav.innerHTML='<a href="'+cursos[nivel]+'.html">← '+nombres[nivel]+'</a><div class="bar" style="display:flex;gap:1em">'+enlace(pos-1,'Anterior')+enlace(pos+1,'Siguiente →')+'</div>';
+})();

@@ -11,4 +11,4 @@ cells.forEach(b=>b.onclick=()=>{let v=b.dataset.v;paint(b,v==='?'?'1':v==='1'?'0
 $('#reset').onclick=()=>{cells.forEach((b,i)=>paint(b,initial[i]));reset()};
 $('#check').onclick=()=>{const v=cells.map(b=>b.dataset.v).join('');check(!v.includes('?'),valid(v))};
 function next(s){return Array.from(s,(_,i)=>{let n=0,k=0;for(let j=0;j<16;j++){if(Math.max(Math.abs((i>>2)-(j>>2)),Math.abs(i%4-j%4))===1){n++;k+=Number(s[j])}}return k*2>=n?'1':'0'}).join('')}
-function valid(s){return s===next(next('0000011010011111'))}</script></body></html>
+function valid(s){return s===next(next('0000011010011111'))}</script><script src="recorrido.js" data-numero="19"></script></body></html>
