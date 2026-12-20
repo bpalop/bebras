@@ -16,7 +16,7 @@ small{display:block;color:#934215;font-weight:bold;letter-spacing:.1em;margin-bo
 <p>Ahora que los clientes se han ido, el chef Castor debe crear nuevas recetas ajustando cada valor por separado. Sabe que usar demasiado o muy poco de un ingrediente disminuye su calificación, igual que sucede con la temperatura o los tiempos. Por eso, busca la cantidad óptima en cada elemento.</p>
 <p>Aunque no puede calcular la calificación exacta de una nueva receta, su paladar experto puede comparar y predecir si tendrá una calificación Mejor, Peor o Igual que la de la prueba <strong>inmediatamente anterior.</strong></p></details>
 <p>Analiza el historial de las ocho pruebas iniciales que aparece a continuación, donde se muestra la valoración de los clientes. En las pruebas posteriores, la valoración es un entero que estará oculto: solo sabrás si la nueva receta es Mejor, Peor o Igual que la prueba inmediatamente anterior. <strong>Encuentra una receta que obtenga una valoración de 95 o más.</strong></p>
-</div></header>
+</div></header><p>Autoría de la tarea · Doyong Kim</p>
 <details><summary>Cómo usar el simulador</summary><p>Ajusta los controles de los ingredientes y haz clic en PROBAR para valorar una nueva receta. Recuerda que cada receta se compara solo con la inmediatamente anterior. Usa Reiniciar/Reset para borrar tu historial de pruebas. Cuando estés seguro/a de que tu receta alcanzará una valoración de 95 o más, haz clic en ENVIAR RESPUESTA para guardar tu combinación final.</p></details>
 <article><section><h2>Pruebas: <b id="count">0</b></h2>
 <div id="controls"></div>
@@ -24,14 +24,15 @@ small{display:block;color:#934215;font-weight:bold;letter-spacing:.1em;margin-bo
 <button id="send" disabled>ENVIAR RESPUESTA</button><button id="reset">Reiniciar/Reset</button></section>
 <section><h2 id="history">Historial de experimentos</h2><div class="scroll" tabindex="0" role="region" aria-labelledby="history"><table aria-labelledby="history">
 <thead><tr><th>Prueba</th><th>Temperatura del agua (°C)</th><th>Huevos (unidades)</th><th>Cebolla verde (g)</th><th>Ajo (g)</th><th>Tiempo de cocinado (s)</th><th>Valoración</th></tr></thead><tbody></tbody></table></div></section></article>
-</main><footer>2026-KR-09 · © 2026 Bebras – International Challenge on Informatics and Computational Thinking. Autoría, ilustración e interacción original de Doyong Kim. Colaboración de Gunwoong Lim. Edición de Masiar Babazadeh. Adaptación al castellano y nueva interfaz de práctica para Bebras España bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Las respuestas solo se conservan en esta página hasta reiniciar o recargar.</footer>
+<h2 class="guide">Guía didáctica</h2><p>Belén Palop · Universidad Complutense de Madrid</p><details><summary>Solución razonada</summary><p>Una receta que obtiene 100 puntos lleva agua a 100 °C, 1 huevo, 20 g de cebolla verde y media cucharadita de ajo, con 270 segundos de cocción.</p><p>Compara las pruebas 1, 2 y 3 para elegir la temperatura. Compara la 3 con la 4 y la 5 para elegir el número de huevos. Por último, compara la 3, la 6, la 7 y la 8 para elegir la cantidad de cebolla. La mejor combinación de las probadas es la 7.</p><p>Desde la prueba 8, vuelve a 20 g de cebolla. Reduce el ajo de 1,5 a 1 y después a 0,5 cucharaditas. Si pruebas con 0, la valoración empeora. Vuelve a 0,5 y aumenta el tiempo de 5 en 5 segundos. A los 275 segundos empeora, así que vuelve a 270.</p></details><details><summary>¿Qué tiene que ver con la informática?</summary><p>Buscar la receta con mayor puntuación es un problema de optimización. Cada receta se describe con cinco valores. Podemos explorar las posibilidades variando uno cada vez y manteniendo fijos los otros cuatro. Este método se llama optimización por coordenadas. El reto pide alcanzar 95 puntos, así que puede haber varias respuestas válidas.</p></details><details><summary>¿Dónde está el pensamiento computacional?</summary><p><strong>Datos · Análisis de datos experimentales</strong> · Modelo de los tres pilares (MTP)</p><p>¿Qué pruebas permiten averiguar qué efecto tiene cambiar el número de huevos? En las pruebas 3, 4 y 5 se mantienen iguales los otros cuatro valores. Por eso podemos atribuir al número de huevos la diferencia de puntuación. Si comparamos la 4 y la 7, también cambia la cantidad de cebolla y ya no podemos separar ambos efectos.</p><p>En las ocho primeras pruebas sabemos cuánto cambia la valoración. Después solo conocemos el sentido del cambio respecto a la prueba anterior. Dos resultados «Mejor» nos permiten ordenar tres recetas, pero no saber si la última alcanza los 95 puntos.</p><details><summary>Comentario original de Bebras sobre PC · Traducción</summary><p>En esta tarea se utiliza la evaluación cada vez que se prueba una receta y se interpreta el resultado. «Mejor» indica que el último cambio nos ha acercado al objetivo. «Peor» indica que conviene detenerse, cambiar de sentido o recuperar el valor anterior. «Igual» indica que el cambio no ha mejorado la receta.</p><p>También interviene el pensamiento algorítmico. En vez de cambiar todos los ingredientes al azar, se sigue un proceso sistemático. Se elige un ingrediente, se modifica en la cantidad mínima permitida, se evalúa el resultado, se decide si continuar o cambiar de sentido y se fija su valor antes de pasar al siguiente.</p><p>También se analizan datos al interpretar la tabla inicial de puntuaciones exactas y las indicaciones posteriores de «Mejor», «Peor» o «Igual» para identificar los mejores valores de los parámetros.</p></details></details><details><summary>Para seguir pensando</summary><p>¿Qué instrucciones darías a otro castor para que pudiera buscar una buena receta sin conocer la puntuación exacta?</p><details><summary>Orientaciones para el profesorado</summary><p>Pasamos de analizar datos a diseñar un algoritmo. Probad a variar una sola cantidad en pasos pequeños. Si mejora, seguid en ese sentido. Si empeora, deshaced el cambio antes de probar en el otro sentido. Acordad qué hacer ante un empate y cuándo detenerse. Discutid por qué una mejora local no garantiza en general la mejor receta posible.</p></details></details></main><footer><p><strong>Tarea original</strong> · 2026-KR-09 · © 2026 Bebras – International Challenge on Informatics and Computational Thinking. Autoría, ilustración e interacción original de Doyong Kim. Colaboración de Gunwoong Lim. Edición de Masiar Babazadeh. Adaptación al castellano y nueva interfaz de práctica para Bebras España bajo licencia <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. </p><p><strong>Guía didáctica</strong> · Belén Palop (Universidad Complutense de Madrid), 2026. Adaptación de materiales de Bebras, análisis desde el MTP y ampliación · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>Las respuestas solo se conservan en esta página hasta reiniciar o recargar.</footer>
 <script>
 'use strict';
 const q=s=>document.querySelector(s), body=q('tbody'), feedback=q('#feedback'), send=q('#send'), test=q('#test');
 const initial=[[90,1,10],[80,1,10],[100,1,10],[100,2,10],[100,0,10],[100,1,15],[100,1,20],[100,1,25]].map(a=>[...a,1.5,250]);
-const score=a=>Math.max(0,Math.round(100-a.reduce((s,v,i)=>s+Math.abs(v-[100,1,20,.5,270][i])*[1,8,.5,4,.4][i],0)));
+const raw=a=>100-a.reduce((s,v,i)=>s+Math.abs(v-[100,1,20,.5,270][i])*[1,8,.5,4,.4][i],0);
+const score=a=>Math.max(0,Math.round(raw(a)));
 const fields=[['Temperatura del agua',100,1,'°C'],['Huevos',2,1,'unidades'],['Cebolla verde',30,5,'g'],['Ajo',5,.5,'g'],['Tiempo de cocinado',360,5,'s']];
-let last,attempts,recipe;
+let previous,last,attempts,recipe;
 const inputs=fields.map(([name,max,step,unit],i)=>{
  const id='input'+i;
  q('#controls').insertAdjacentHTML('beforeend','<label for="'+id+'">'+name+' <output aria-hidden="true" id="v'+i+'"></output></label><input id="'+id+'" type="range" min="0" max="'+max+'" step="'+step+'" value="0">');
@@ -45,10 +46,10 @@ const inputs=fields.map(([name,max,step,unit],i)=>{
  return input;
 });
 function add(a,user){
- const n=score(a), trend=n>last?'▲ Mejor':n<last?'▼ Peor':'= Igual';
+ const value=raw(a), n=score(a), trend=value>previous?'▲ Mejor':value<previous?'▼ Peor':'= Igual';
  const row=body.insertRow();
  for(const x of ['#'+body.rows.length,...a,user?trend:n])row.insertCell().textContent=x.toLocaleString('es-ES');
- last=n;
+ previous=value;last=n;
  if(user){
  q('#count').textContent=++attempts;recipe=a;send.disabled=false;
  feedback.textContent='Prueba '+body.rows.length+' · '+trend+' que la anterior.';
@@ -60,10 +61,10 @@ send.onclick=()=>{
  feedback.textContent='Respuesta enviada. '+(last>=95?'¡Tu receta ha alcanzado 95 puntos o más!':'Tu receta no ha alcanzado los 95 puntos.');
  send.disabled=test.disabled=true;inputs.forEach(x=>x.disabled=true);
 };
-function reset(){
+function reset(){document.querySelectorAll("main>details:nth-last-of-type(-n+4),details details").forEach(d=>d.open=false);
  attempts=0;recipe=null;body.replaceChildren();initial.forEach(x=>add(x,false));
  q('#count').textContent=0;test.disabled=false;
- inputs.forEach(x=>{x.disabled=false;x.value=0;x.oninput()});
+ inputs.forEach((x,i)=>{x.disabled=false;x.value=initial[7][i];x.oninput()});
  feedback.textContent='La primera receta se comparará con la prueba 8.';
 }
 q('#reset').onclick=()=>{if(!attempts||confirm('¿Quieres borrar tus pruebas y volver al inicio?'))reset()};
