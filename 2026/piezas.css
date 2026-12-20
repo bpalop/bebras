@@ -1,0 +1,33 @@
+.movable{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.movable *,.pieceGhost,.pieceGhost *{pointer-events:none!important;-webkit-user-drag:none}
+.movable.usedPiece{opacity:.36;cursor:pointer;touch-action:pan-y}
+.movable.moving{opacity:.25}.movable[aria-pressed=true],.landing,.returnPiece.ready{outline:3px solid #08786d!important;outline-offset:1px}
+.movable.landing,.returnPiece.landing{background-color:#b9f1dd!important}
+.pieceGhost{position:fixed!important;top:0!important;left:0!important;z-index:2147483646!important;margin:0!important;box-shadow:0 6px 16px #132f4350;opacity:.94;background:white;max-height:160px;overflow:hidden;padding:5px}
+.pieceGhost img{max-height:65px;max-width:100%;object-fit:contain}.pieceGhost.strip img{width:22%}
+.moveHint{color:#35535b;font-size:.92rem;margin:10px 0}.returnPiece{width:100%;padding:8px;color:#075d57;background:#eef7f5;border:1px dashed #14786d;margin:6px 0}
+#route15{min-height:75px}#route15:empty:before{display:none}.moveSlot:not(.filled){touch-action:pan-y}
+.bank34.slots34 button{min-width:42px;padding:4px}.bank34.slots34{gap:5px}.movable img{pointer-events:none}
+.offscreen{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+.musicExample,.programExample,.horse28{display:block;width:55%;max-width:215px;margin:12px auto}.programExample{max-width:164px}
+.musicStand{position:relative;width:min(98%,320px);margin:15px auto}.musicStand>img,.irrigation>img{display:block;width:100%}
+.musicStand button.moveSlot{position:absolute;width:25%;height:23%;min-height:0;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;display:grid;place-items:center}
+.musicStand .realBell{width:98%}.realBell{width:3.1em;vertical-align:middle}.bells .realBell{width:100%;max-width:70px}.pieceGhost .realBell{width:100%}
+.jumpFig{width:62px;vertical-align:middle;max-width:100%}.saltos26 button,#prog26 .moveSlot{padding:3px;background:#fffef0}
+.tacoFig{width:25px;vertical-align:middle;margin:0 3px}.tile34 img{width:100%;display:block}.tile34{overflow:hidden;border:0!important}.board34 .tile34{width:100%}
+.horseOrder b{display:grid;place-items:center;background:#d3d5d4;width:42px;height:44px;border:1px solid #6c8664}.boxFig{width:40px;display:block;margin:auto}
+.routeBoxes{padding:9px;border-radius:28px;background:#e6ecf0;min-height:66px}.routeBoxes button{background:white;border-radius:8px}
+.irrigation{position:relative;max-width:590px;margin:1.3em auto}
+.play .irrigation .pipeTap{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;min-height:0;min-width:0;border-radius:5px}
+.irrigation .across{width:14%;height:17%}.irrigation .down{width:11%;height:20%}
+.irrigation .pipeTap:after{content:"";position:absolute;background:transparent;border-radius:4px;inset:42% 0}
+.irrigation .down:after{inset:0 40%}.irrigation .pipeTap[aria-pressed=true]:after{background:#007bbd;box-shadow:0 0 0 1px #003954}
+.irrigation .pipeTap:focus-visible,.irrigation .pipeTap:hover{outline:2px solid #006865!important}
+#slots{background:linear-gradient(to bottom,transparent 46%,#9b2327 46% 54%,transparent 54%)}#slots .slot{border-radius:40px;background:#edf1f4}
+#slots .filled{background:white}.tower .moveSlot img{max-width:100%}
+.wall .house.facade{position:relative;width:52%;border:0;background:transparent}.facade>img{width:100%;display:block}
+.wall .facade .strip{position:absolute;left:15.5%;width:69.5%;height:9%;min-height:0;padding:0;gap:2%;border:0;background:transparent}
+.wall .strip img{width:23%;max-width:none}.wall .bank{width:39%}.wall .bank button{padding:0;margin:6px 0;gap:2%}
+#prog26 .jumpFig{width:64px}.saltos26{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+.tower .moveSlot{padding:4px;line-height:1.05;font-size:.88rem}
+.play .bells button{min-width:0}.pieceGhost .tile34{width:36px}
